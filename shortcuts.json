@@ -1,12 +1,7 @@
 {
   "sms": [
-    {
-      "link": "https://www.icloud.com/shortcuts/978bd3fb251b498081f67c268427ac6f",
-      "words": ["AED"]
-    },
-    {
-      "link": "https://www.icloud.com/shortcuts/9feb2401482c41709c058a2dd9c8788e",
-      "words": ["PKR"]
-    }
+    { "link": "https://www.icloud.com/shortcuts/978bd3fb251b498081f67c268427ac6f", "words": ["AED"] },
+    { "link": "https://www.icloud.com/shortcuts/9feb2401482c41709c058a2dd9c8788e", "words": ["PKR"] },
+    { "link": "https://www.icloud.com/shortcuts/02643715248f4c958d852227a369c775", "words": ["Rs"] }
   ]
 }
