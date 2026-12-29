@@ -300,3 +300,5 @@ html:not(.js) .follow,html:not(.js) .flip{height:auto}html:not(.js) .pin,html:no
 @media (max-width:350px){.top .brand .word{display:none}}
 @media (max-width:700px){.feats,.feats>div:last-child{grid-template-columns:minmax(0,1fr)}.feats>div:last-child{grid-column:auto}}
 @media (max-width:350px){.demo{padding:12px 8px}.demo .card{padding:12px}.demo .card.row{gap:8px}.demo .card.row>.ib{display:none}.demo .amt{font-size:14px!important}}
+@media (max-width:350px){table{font-size:14px}tbody th{width:36%;padding-right:6px}td,thead th{padding-left:7px;padding-right:7px}}
+@media (max-width:350px){.accounts{overflow-x:clip}}
