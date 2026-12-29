@@ -141,9 +141,9 @@ h2{font-size:clamp(38px,4.9vw,80px);line-height:1}
 .duo{display:grid;grid-template-columns:1fr minmax(240px,.62fr) 1fr;max-width:1240px;margin:56px auto 0;align-items:start}
 .duo figure{perspective:1500px;position:relative}.duo .rig{position:relative;left:50%;top:0;height:calc(898px*var(--s,.74));}
 .duo .ph3{top:0}
-.duo figcaption{position:relative;margin-top:22px;font-weight:600;font-size:16px;color:var(--sec)}
-.wire{align-self:center;height:120px;margin:0 -40px;position:relative;z-index:0}.wire svg{width:100%;height:100%;overflow:visible}.wire path{fill:none;stroke:color-mix(in srgb,var(--ac) 28%,transparent);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
-.wire .run{stroke:var(--ac);stroke-width:6;stroke-dasharray:.16 2;stroke-dashoffset:.17;opacity:0}
+.duo figcaption{position:relative;z-index:2;margin-bottom:26px;font-size:16px;line-height:1.35;color:var(--sec)}.duo figcaption b{display:block;font:800 24px/1.25 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.wire{align-self:center;height:120px;margin:0 -40px;position:relative;z-index:4;pointer-events:none}.wire svg{width:100%;height:100%;overflow:visible}.wire path{fill:none;stroke:color-mix(in srgb,var(--ac) 28%,transparent);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.fly{position:absolute;left:50%;top:50%;padding:9px 16px;border-radius:20px;background:var(--ac);color:var(--on-ac);font-weight:700;font-size:15px;white-space:nowrap;opacity:0;box-shadow:0 8px 22px color-mix(in srgb,var(--shade) 30%,transparent)}
 .segs{display:flex;gap:4px;margin-top:9px;height:10px;background:var(--track);border-radius:5px;overflow:hidden}.segs i{border-radius:5px;background:var(--ac);transition:width 1s var(--out)}.segs i[style*="width:0"]{margin-left:-4px}
 .slot{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--out)}.slot.open{grid-template-rows:1fr}.slot>div{min-height:0;overflow:hidden}
 .wait{padding:14px 16px;margin-bottom:14px;border-radius:24px}.wait .tag{font-size:12px;font-weight:700;letter-spacing:.06em;color:#c26a00}
@@ -259,7 +259,7 @@ footer{background:var(--hero3);color:var(--on-hero);padding:44px var(--pad) max(
   .follow-copy h2{font-size:clamp(32px,9vw,54px)}
   .follow-stage{left:0;top:248px}.ticks{right:auto;left:var(--pad);top:86px;translate:none;grid-auto-flow:column}.ticks i{width:34px;height:5px}.ticks i::after{transform-origin:left;transform:scaleX(var(--p,0))}
   .duo{grid-template-columns:minmax(0,1fr);gap:0;margin-top:30px}.duo>*,.duo figure:last-of-type{grid-column:1;grid-row:auto}.wire{height:70px;width:80px;margin:6px auto;}.wire svg{transform:rotate(90deg)}
-  .duo figure{overflow:hidden;margin:0 calc(var(--pad)*-1)}.duo figcaption{margin:0 0 -3px;padding:10px 0 17px;z-index:2;background:var(--bg)}.duo .rig{height:520px}.duo figure::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:64px;z-index:1;background:linear-gradient(transparent,var(--bg))}
+  .duo figure{overflow:hidden;margin:0 calc(var(--pad)*-1)}.duo figcaption{margin:0 0 14px}.duo .rig{height:520px}.duo figure::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:1;background:linear-gradient(transparent,var(--bg) 92%)}
   .loan-act{position:sticky;bottom:12px;z-index:5;margin:20px 0 0;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:34px;padding:12px;box-shadow:0 0 0 .5px var(--hair),0 14px 40px color-mix(in srgb,var(--shade) 20%,transparent)}.loan-act .btn{width:100%}.loan-act p{margin-top:8px;font-size:15px}
   .kameti,.zakat{border-radius:40px}
   .k-grid,.accounts,.z-grid{grid-template-columns:minmax(0,1fr)}.k-cards,.wallet{grid-row:auto;grid-column:auto}
