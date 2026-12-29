@@ -302,3 +302,6 @@ html:not(.js) .follow,html:not(.js) .flip{height:auto}html:not(.js) .pin,html:no
 @media (max-width:350px){.demo{padding:12px 8px}.demo .card{padding:12px}.demo .card.row{gap:8px}.demo .card.row>.ib{display:none}.demo .amt{font-size:14px!important}}
 @media (max-width:350px){table{font-size:14px}tbody th{width:36%;padding-right:6px}td,thead th{padding-left:7px;padding-right:7px}}
 @media (max-width:350px){.accounts{overflow-x:clip}}
+.soon{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;line-height:1.3;white-space:nowrap}.soon .f7{font-size:21px}
+.final .soon{display:flex;justify-content:center;font-size:18px;margin-top:26px}
+.notes{display:grid;gap:5px}.cta .soon{font-size:16px;opacity:1}
