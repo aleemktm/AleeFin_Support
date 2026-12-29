@@ -132,23 +132,30 @@ function storyFrame(n,p){
 }
 
 /* ---------- shared loan ---------- */
-const lA=$('#loanA'),lB=$('#loanB'),lb=$('#loanBtn'),ls=$('#loanSay');
-lA.innerHTML=phone(UI.loan({n:'Omar',t:'Lent Out',lent:1}));lB.innerHTML=phone(UI.loan({n:'Sara',t:'Borrowed',lent:0}));
+/* Same order as the app: Omar records a repayment, Sara confirms it, the answer goes back to Omar.
+   Only then do both cards change. The title on each screen is the other person's name, as in the app. */
+const lA=$('#loanA'),lB=$('#loanB'),lb=$('#loanBtn'),ls=$('#loanSay'),duo=[lA,lB];
+lA.innerHTML=phone(UI.loan({n:'Sara',t:'Borrowed',lent:0}));lB.innerHTML=phone(UI.loan({n:'Omar',t:'Lent Out',lent:1}));
 let step=0,left=2000;
-const ping=back=>{const r=$('.wire .run');if(calm)return;r.animate([{opacity:1,strokeDashoffset:back?.0:-1},{opacity:1,strokeDashoffset:back?-1:.0}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'})};
+const send=async(toSara,txt)=>{if(calm)return;const f=$('.fly'),m=small.matches,w=$('.wire'),d=(m?w.offsetHeight:w.offsetWidth)/2+(m?20:50),at=(k,y,sc)=>`translate(-50%,-50%) translate(${m?0:k*d}px,${m?k*d:y}px) scale(${sc})`,k=toSara?1:-1;
+  f.textContent=txt;await f.animate([{opacity:0,transform:at(-k,0,.6)},{opacity:1,transform:at(-k*.7,-14,1),offset:.2},{opacity:1,transform:at(k*.7,14,1),offset:.8},{opacity:0,transform:at(k,0,.6)}],{duration:1150,easing:'cubic-bezier(.5,0,.3,1)'}).finished};
 const slot=(r,h)=>{const s=$('.slot',r);if(h){s.innerHTML=`<div><div class="card wait">${h}</div></div>`;void s.offsetWidth;s.classList.add('open')}else s.classList.remove('open')};
+const look=async r=>{if(!small.matches)return;scrollTo({top:scrollY+r.parentNode.getBoundingClientRect().top-88,behavior:calm?'auto':'smooth'});await wait(calm?50:650)};
+const settle=(r,lent)=>{slot(r);$('.new',r).style.width='10%';$('.pct',r).textContent='70%';roll($('.rem .roll',r),fmt(left));const t=document.createElement('div');t.innerHTML=UI.loanRow(lent,'22-Dec-2026','500.00');const e=t.firstChild;$('.ledger',r).prepend(e);e.animate([{height:0,opacity:0,marginBottom:0},{height:'80px',opacity:1,marginBottom:'12px'}],{duration:calm?1:800,easing:'cubic-bezier(.16,1,.3,1)'});if(!calm)$('.live',r).animate([{transform:'none'},{transform:'scale(1.35)'},{transform:'none'}],{duration:800,delay:300,easing:'cubic-bezier(.3,1.4,.5,1)'})};
 async function loanNext(){
-  if(lb.disabled)return;
-  if(step===0){lb.disabled=true;
-    slot(lB,`<div class="tag">Waiting for Sara</div><div class="row" style="margin-top:8px"><div class="b" style="font-weight:500">Repayment</div><div class="sp"></div><div class="amt">${M('500.00')}</div></div>`);await wait(350);ping(true);await wait(750);
-    slot(lA,`<div class="tag">WAITING FOR YOU</div><div class="row" style="margin-top:8px"><div class="b" style="font-weight:500">Omar repaid</div><div class="sp"></div><div class="amt ac">+${M('500.00')}</div></div><div class="go">Confirm</div>`);
-    step=1;lb.textContent='Confirm as Sara';ls.textContent='Omar has recorded 500. Nothing changes until Sara agrees.';lb.disabled=false}
-  else if(step===1){lb.disabled=true;$('.go',lA)?.animate([{transform:'none'},{transform:'scale(.93)'},{transform:'none'}],{duration:300});await wait(260);ping(false);await wait(420);
-    slot(lA);slot(lB);left=1500;[lA,lB].forEach((r,i)=>{$('.new',r).style.width='10%';$('.pct',r).textContent='70%';roll($('.rem .roll',r),fmt(left));const t=document.createElement('div');t.innerHTML=UI.loanRow(i===0,'22-Dec-2026','500.00');const e=t.firstChild;$('.ledger',r).prepend(e);e.animate([{height:0,opacity:0,marginBottom:0},{height:'80px',opacity:1,marginBottom:'12px'}],{duration:calm?1:800,easing:'cubic-bezier(.16,1,.3,1)'})});
-    ls.textContent='Agreed. Remaining on both phones: AED 1,500.00';step=2;await wait(900);lb.textContent='Start again';lb.disabled=false}
-  else{left=2000;[lA,lB].forEach(r=>{$('.new',r).style.width='0';$('.pct',r).textContent='60%';roll($('.rem .roll',r),fmt(left));$('.ledger',r).firstChild.remove()});step=0;lb.textContent='Pay back 500 as Omar';ls.textContent='Remaining on both phones: AED 2,000.00'}
+  if(lb.disabled)return;lb.disabled=true;
+  if(step===0){await look(lA);
+    slot(lA,`<div class="row"><div class="b" style="font-weight:500">Repayment</div><div class="sp"></div><div class="amt neg">−${M('500.00')}</div></div><div class="row tag" style="gap:5px;margin-top:8px;letter-spacing:0;font-size:13px">${I('clock',14)}Waiting for Sara</div>`);
+    ls.textContent='Omar has paid 500. Sara is asked to confirm.';await wait(900);await Promise.all([send(true,'500 paid'),wait(500).then(()=>look(lB))]);
+    slot(lB,`<div class="tag">WAITING FOR YOU</div><div class="row" style="margin-top:8px"><div class="b" style="font-weight:500">Omar repaid</div><div class="sp"></div><div class="amt ac">+${M('500.00')}</div></div><div class="go">Confirm</div>`);
+    step=1;lb.textContent='Confirm as Sara';ls.textContent='Sara’s turn. Nothing changes until she confirms.'}
+  else if(step===1){await look(lB);$('.go',lB)?.animate([{transform:'none'},{transform:'scale(.93)'},{transform:'none'}],{duration:300});await wait(300);
+    left=1500;settle(lB,1);ls.textContent='Sara confirmed. Letting Omar know.';await wait(small.matches?1300:700);await Promise.all([send(false,'Confirmed'),wait(500).then(()=>look(lA))]);
+    settle(lA,0);ls.textContent='Sara confirmed. Both phones now show AED 1,500.00 left.';step=2;await wait(900);lb.textContent='Start again'}
+  else{left=2000;duo.forEach(r=>{$('.new',r).style.width='0';$('.pct',r).textContent='60%';roll($('.rem .roll',r),fmt(left));$('.ledger',r).firstChild.remove()});step=0;lb.textContent='Pay back 500 as Omar';ls.textContent='Both phones show AED 2,000.00 left.'}
+  lb.disabled=false;
 }
-lb.onclick=loanNext;lA.addEventListener('click',e=>{if(e.target.closest('.go'))loanNext()});
+lb.onclick=loanNext;lB.addEventListener('click',e=>{if(e.target.closest('.go'))loanNext()});
 function loanFrame(n,p){
   const m=small.matches,w=lA.parentNode.clientWidth,s=m?Math.min(.8,w/440):Math.min(.8,w/440,(innerHeight-150)/900),e=out3(seg(p,.02,.42)),sw=calm?0:Math.sin(n/3000);
   [lA,lB].forEach((r,i)=>{const d=i?1:-1;r.style.setProperty('--s',s);r.style.transform=`translate3d(${m?0:d*(1-e)*160}px,${m?10:(1-e)*90}px,${m?0:(1-e)*-300}px) rotateX(${m?5:7+sw*.7*d}deg) rotateY(${(m?-d*10:-d*lerp(52,17,e))+sw*1.6}deg) rotateZ(${m?0:d*1.5}deg) scale(${s})`;r.style.transformOrigin='0 0';r.style.setProperty('--sx',-90+p*200)});
