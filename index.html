@@ -23,7 +23,7 @@ document.documentElement.className='js';
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AleeFin: Auto Expense Tracker","operatingSystem":"iOS 17 or later","applicationCategory":"FinanceApplication","url":"https://apps.apple.com/app/id6824245466","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Muhammad Aleem"}}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@ document.documentElement.className='js';
 <header class="top" id="top">
   <a class="brand" href="#main" aria-label="AleeFin, back to top"><svg class="mark" viewBox="0 0 1 1" data-mark aria-hidden="true"></svg><svg class="word" viewBox="128 96 1716 326" data-word aria-hidden="true"></svg></a>
   <nav aria-label="Main">
-    <a href="#follow">Your money</a><a href="#loans">Shared loans</a><a href="#kameti">Kameti</a><a href="#zakat">Zakat</a><a href="#plans">Free and Pro</a><a href="support/">Support</a>
+    <a href="#follow">Your money</a><a href="#loans">Shared loans</a><a href="#kameti">Kameti</a><a href="#zakat">Zakat</a><a href="#more">More features</a><a href="#plans">Free and Pro</a><a href="support/">Support</a>
   </nav>
   <a class="btn small" href="https://apps.apple.com/app/id6824245466">Get the app</a>
 </header>
@@ -142,6 +142,42 @@ document.documentElement.className='js';
   <div class="shelf" id="shelf" role="group" aria-label="Themes"></div>
 </section>
 
+<section class="explore" id="more" aria-labelledby="h-more">
+  <div class="intro"><h2 id="h-more">There’s more inside. Open what interests you.</h2><p>Each card shows what the feature does and whether it is in Free or Pro. Names and amounts are samples.</p></div>
+  <div class="feats">
+    <div>
+      <details class="feat" id="f-mic"><summary><i class="f7" aria-hidden="true">mic_fill</i><span><b>Say it, type it, scan it</b><small>More ways to add an entry</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="say" aria-hidden="true"></div><ul><li>Speak or type a sentence and AI fills in the entry<em class="">Free</em></li><li>Add with Siri or a Shortcuts command<em class="">Free</em></li><li>Paste a bank SMS you missed and save it in one tap<em class="">Free</em></li><li>Scan a receipt and its items are filled in<em class="pro">Pro</em></li><li>Import a bank CSV and review it before adding<em class="pro">Pro</em></li></ul></div></details>
+      <details class="feat" id="f-ask"><summary><i class="f7" aria-hidden="true">bubble_left_bubble_right_fill</i><span><b>Ask AleeFin</b><small>Questions about your own money</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="ask" aria-hidden="true"></div><ul><li>Ask what you spent, earned or saved, in your own words<em class="">Free</em></li><li>Ask general money questions too<em class="">Free</em></li><li>AI stays off until you allow it</li></ul></div></details>
+      <details class="feat" id="f-budget"><summary><i class="f7" aria-hidden="true">chart_pie_fill</i><span><b>Budgets and bills</b><small>Know what is left and what is due</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="budget" aria-hidden="true"></div><ul><li>Budgets by category<em class="">3 free</em></li><li>Scheduled bills and income<em class="">3 free</em></li><li>A bill ticks itself off when its payment arrives<em class="">Free</em></li><li>Reminders for bills, loans and a low balance<em class="">Free</em></li></ul></div></details>
+      <details class="feat" id="f-health"><summary><i class="f7" aria-hidden="true">heart_fill</i><span><b>Financial Health and Pulse</b><small>One score, one useful message</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="health" aria-hidden="true"></div><ul><li>A score with the reasons behind it<em class="">Free</em></li><li>Pulse shows one helpful message at a time on Home<em class="">Free</em></li><li>Insights by category, with trends and facts<em class="">3 months free</em></li></ul></div></details>
+    </div>
+    <div>
+      <details class="feat" id="f-save"><summary><i class="f7" aria-hidden="true">arrow_up_circle_fill</i><span><b>Pay yourself first</b><small>Move savings before you spend</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="save" aria-hidden="true"></div><ul><li>When your salary arrives, AleeFin suggests how much to set aside<em class="">Free</em></li><li>Safe to spend shows what is left after that<em class="">Free</em></li><li>Savings goals<em class="">1 free</em></li><li>You make the transfer in your bank. AleeFin only keeps the record</li></ul></div></details>
+      <details class="feat" id="f-salary"><summary><i class="f7" aria-hidden="true">briefcase_fill</i><span><b>Salary</b><small>For pay that changes every month</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="salary" aria-hidden="true"></div><ul><li>Start your month on payday instead of the 1st<em class="">Free</em></li><li>Split basic salary from service charge, tips or commission<em class="">Free</em></li><li>See your best month of the year<em class="">Free</em></li></ul></div></details>
+      <details class="feat" id="f-gold"><summary><i class="f7" aria-hidden="true">chart_bar_square_fill</i><span><b>Gold, property and stocks</b><small>Everything you own in one net worth</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="gold" aria-hidden="true"></div><ul><li>Gold and silver by weight, at live prices<em class="">2 assets free</em></li><li>Property, vehicles, stocks, ETFs and crypto<em class="">2 assets free</em></li><li>A daily gold rate notification<em class="">Free</em></li><li>A 1-year value chart<em class="pro">Pro</em></li></ul></div></details>
+      <details class="feat" id="f-recap"><summary><i class="f7" aria-hidden="true">book_fill</i><span><b>Monthly recap</b><small>Your month as a short story</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="recap" aria-hidden="true"></div><ul><li>A recap with a short AI story<em class="">Free</em></li><li>Cards you can share, only if you want to<em class="">Free</em></li><li>Financial Calendar with month, year and heat map<em class="">Free</em></li><li>Statement export as PDF or CSV<em class="pro">Pro</em></li></ul></div></details>
+    </div>
+    <div>
+      <details class="feat" id="f-split"><summary><i class="f7" aria-hidden="true">person_3_fill</i><span><b>Split a bill</b><small>Friends’ shares go straight to Loans</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="split" aria-hidden="true"></div><ul><li>Split one expense between several people<em class="">Free</em></li><li>Turn any expense into money lent<em class="">Free</em></li><li>AI writes a polite reminder that you send yourself<em class="">Free</em></li></ul></div></details>
+      <details class="feat" id="f-amanat"><summary><i class="f7" aria-hidden="true">lock_shield_fill</i><span><b>Safekeeping (amanat)</b><small>Money you hold for someone else</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="amanat" aria-hidden="true"></div><ul><li>Kept out of your net worth, so your total stays honest<em class="">Free</em></li><li>Share the record so both of you see the same amount<em class="">Free</em></li></ul></div></details>
+      <details class="feat" id="f-badge"><summary><i class="f7" aria-hidden="true">rosette</i><span><b>Badges and rewards</b><small>A reason to keep the habit</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="badge" aria-hidden="true"></div><ul><li>Badges for 7, 20 and 30 days in a row<em class="">Free</em></li><li>A 30-day streak or a full jar unlocks Pro themes for 7 days<em class="">Free</em></li><li>A daily reminder, only if you want one<em class="">Free</em></li></ul></div></details>
+      <details class="feat" id="f-safe"><summary><i class="f7" aria-hidden="true">cloud_fill</i><span><b>Backup, receipts and widgets</b><small>The small things that matter later</small></span><i class="f7 arrow" aria-hidden="true">chevron_down</i></summary>
+        <div class="feat-in"><div class="demo scr-skin" data-demo="safe" aria-hidden="true"></div><ul><li>Backup to iCloud, Google Drive or a file<em class="">Free</em></li><li>Receipt photos kept with their entries<em class="">Free</em></li><li>Three Home Screen widgets<em class="">Free</em></li><li>Search for any entry, setting or feature<em class="">Free</em></li><li>Tidy Up finds duplicates and messy names<em class="">Free</em></li></ul></div></details>
+    </div>
+  </div>
+</section>
+
 <section class="plans" id="plans" aria-labelledby="h-plans">
   <div class="intro"><h2 id="h-plans">Start free. Go Pro when you outgrow it.</h2><p>Pro is a monthly or yearly subscription. If you stop, everything you saved stays yours.</p></div>
   <div class="tablewrap"><table>
@@ -158,11 +194,6 @@ document.documentElement.className='js';
       <tr><th scope="row">Scan receipts, import a bank CSV</th><td class="no">Not included</td><td>Included</td></tr>
       <tr><th scope="row">Themes</th><td>2</td><td>30</td></tr>
     </tbody></table></div>
-</section>
-
-<section class="more-in" aria-labelledby="h-more">
-  <h2 id="h-more">Also in the app</h2>
-  <p>Say it and it’s written: “Spent 45 on petrol.” Ask AleeFin what you spent on groceries. Split a bill and send the shares to Loans. Set bills to tick themselves off. Get the gold rate each day. See what’s safe to spend after payday. Keep receipt photos with their entries. Add from a widget or Siri. Read your month as a short recap.</p>
 </section>
 
 <section class="final" aria-labelledby="h-final">
@@ -188,8 +219,8 @@ document.documentElement.className='js';
   </div>
 </footer>
 
-<script src="assets/logo.js?v=3" defer></script>
-<script src="assets/ui.js?v=3" defer></script>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/logo.js?v=4" defer></script>
+<script src="assets/ui.js?v=4" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </body>
 </html>
