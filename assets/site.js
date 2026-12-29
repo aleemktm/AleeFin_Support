@@ -132,12 +132,12 @@ function storyFrame(n,p){
 }
 
 /* ---------- shared loan ---------- */
-/* Same order as the app: Omar records a repayment, Sara confirms it, the answer goes back to Omar.
-   Only then do both cards change. The title on each screen is the other person's name, as in the app. */
+/* Sara records a repayment, Omar confirms it, the answer goes back to Sara. Only then do both cards change.
+   Each screen is titled with its owner's name so visitors can tell the phones apart (the app shows the other person's). */
 const lA=$('#loanA'),lB=$('#loanB'),lb=$('#loanBtn'),ls=$('#loanSay'),duo=[lA,lB];
-lA.innerHTML=phone(UI.loan({n:'Sara',t:'Borrowed',lent:0}));lB.innerHTML=phone(UI.loan({n:'Omar',t:'Lent Out',lent:1}));
+lA.innerHTML=phone(UI.loan({n:'Sara',o:'Omar',t:'Borrowed',lent:0}));lB.innerHTML=phone(UI.loan({n:'Omar',o:'Sara',t:'Lent Out',lent:1}));
 let step=0,left=2000;
-const send=async(toSara,txt)=>{if(calm)return;const f=$('.fly'),m=small.matches,w=$('.wire'),d=(m?w.offsetHeight:w.offsetWidth)/2+(m?20:50),at=(k,y,sc)=>`translate(-50%,-50%) translate(${m?0:k*d}px,${m?k*d:y}px) scale(${sc})`,k=toSara?1:-1;
+const send=async(toOmar,txt)=>{if(calm)return;const f=$('.fly'),m=small.matches,w=$('.wire'),d=(m?w.offsetHeight:w.offsetWidth)/2+(m?20:50),at=(k,y,sc)=>`translate(-50%,-50%) translate(${m?0:k*d}px,${m?k*d:y}px) scale(${sc})`,k=toOmar?1:-1;
   f.textContent=txt;await f.animate([{opacity:0,transform:at(-k,0,.6)},{opacity:1,transform:at(-k*.7,-14,1),offset:.2},{opacity:1,transform:at(k*.7,14,1),offset:.8},{opacity:0,transform:at(k,0,.6)}],{duration:1150,easing:'cubic-bezier(.5,0,.3,1)'}).finished};
 const slot=(r,h)=>{const s=$('.slot',r);if(h){s.innerHTML=`<div><div class="card wait">${h}</div></div>`;void s.offsetWidth;s.classList.add('open')}else s.classList.remove('open')};
 const look=async r=>{if(!small.matches)return;scrollTo({top:scrollY+r.parentNode.getBoundingClientRect().top-88,behavior:calm?'auto':'smooth'});await wait(calm?50:650)};
@@ -145,14 +145,14 @@ const settle=(r,lent)=>{slot(r);$('.new',r).style.width='10%';$('.pct',r).textCo
 async function loanNext(){
   if(lb.disabled)return;lb.disabled=true;
   if(step===0){await look(lA);
-    slot(lA,`<div class="row"><div class="b" style="font-weight:500">Repayment</div><div class="sp"></div><div class="amt neg">−${M('500.00')}</div></div><div class="row tag" style="gap:5px;margin-top:8px;letter-spacing:0;font-size:13px">${I('clock',14)}Waiting for Sara</div>`);
-    ls.textContent='Omar has paid 500. Sara is asked to confirm.';await wait(900);await Promise.all([send(true,'500 paid'),wait(500).then(()=>look(lB))]);
-    slot(lB,`<div class="tag">WAITING FOR YOU</div><div class="row" style="margin-top:8px"><div class="b" style="font-weight:500">Omar repaid</div><div class="sp"></div><div class="amt ac">+${M('500.00')}</div></div><div class="go">Confirm</div>`);
-    step=1;lb.textContent='Confirm as Sara';ls.textContent='Sara’s turn. Nothing changes until she confirms.'}
+    slot(lA,`<div class="row"><div class="b" style="font-weight:500">Repayment</div><div class="sp"></div><div class="amt neg">−${M('500.00')}</div></div><div class="row tag" style="gap:5px;margin-top:8px;letter-spacing:0;font-size:13px">${I('clock',14)}Waiting for Omar</div>`);
+    ls.textContent='Sara has paid 500. Omar is asked to confirm.';await wait(900);await Promise.all([send(true,'500 paid'),wait(500).then(()=>look(lB))]);
+    slot(lB,`<div class="tag">WAITING FOR YOU</div><div class="row" style="margin-top:8px"><div class="b" style="font-weight:500">Sara repaid</div><div class="sp"></div><div class="amt ac">+${M('500.00')}</div></div><div class="go">Confirm</div>`);
+    step=1;lb.textContent='Confirm as Omar';ls.textContent='Omar’s turn. Nothing changes until he confirms.'}
   else if(step===1){await look(lB);$('.go',lB)?.animate([{transform:'none'},{transform:'scale(.93)'},{transform:'none'}],{duration:300});await wait(300);
-    left=1500;settle(lB,1);ls.textContent='Sara confirmed. Letting Omar know.';await wait(small.matches?1300:700);await Promise.all([send(false,'Confirmed'),wait(500).then(()=>look(lA))]);
-    settle(lA,0);ls.textContent='Sara confirmed. Both phones now show AED 1,500.00 left.';step=2;await wait(900);lb.textContent='Start again'}
-  else{left=2000;duo.forEach(r=>{$('.new',r).style.width='0';$('.pct',r).textContent='60%';roll($('.rem .roll',r),fmt(left));$('.ledger',r).firstChild.remove()});step=0;lb.textContent='Pay back 500 as Omar';ls.textContent='Both phones show AED 2,000.00 left.'}
+    left=1500;settle(lB,1);ls.textContent='Omar confirmed. Letting Sara know.';await wait(small.matches?1300:700);await Promise.all([send(false,'Confirmed'),wait(500).then(()=>look(lA))]);
+    settle(lA,0);ls.textContent='Omar confirmed. Both phones now show AED 1,500.00 left.';step=2;await wait(900);lb.textContent='Start again'}
+  else{left=2000;duo.forEach(r=>{$('.new',r).style.width='0';$('.pct',r).textContent='60%';roll($('.rem .roll',r),fmt(left));$('.ledger',r).firstChild.remove()});step=0;lb.textContent='Pay back 500 as Sara';ls.textContent='Both phones show AED 2,000.00 left.'}
   lb.disabled=false;
 }
 lb.onclick=loanNext;lB.addEventListener('click',e=>{if(e.target.closest('.go'))loanNext()});
