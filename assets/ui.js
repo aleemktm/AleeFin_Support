@@ -131,7 +131,7 @@ function loanRow(lent,d,a){return `<div class="card lrow"><div class="row" style
 const ease3=x=>1-Math.pow(1-x,3),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
 function drawJar(cv,{rate,target,elapsed,time,accent,ink,onAccent}){
- const c=cv.getContext('2d'),s=Math.min(cv.width/100,cv.height/120);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,(cv.width-100*s)/2,(cv.height-120*s)/2);
+ const c=cv.getContext('2d',{willReadFrequently:true}),s=Math.min(cv.width/100,cv.height/120);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,(cv.width-100*s)/2,(cv.height-120*s)/2);
  const bottom=108,fh=74,al=(col,a)=>{c.globalAlpha=a;return col};
  c.fillStyle=ink;c.globalAlpha=.06;rr(c,16,30,68,82,18);c.fill();rr(c,29,20,42,12,4);c.fill();c.globalAlpha=1;
  const level=rate*ease3(cl((elapsed-.3)/1.6));
@@ -148,7 +148,7 @@ function drawJar(cv,{rate,target,elapsed,time,accent,ink,onAccent}){
  c.save();c.translate(72,24);c.rotate(Math.sin(time*1.3)*.06);c.strokeStyle=ink;c.globalAlpha=.4;c.lineWidth=.8;c.beginPath();c.moveTo(0,0);c.lineTo(6,12);c.stroke();c.globalAlpha=1;c.fillStyle=accent;rr(c,-4,12,26,14,3);c.fill();c.fillStyle=onAccent;c.font='800 9px Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(Math.round(rate*100)+'%',9,19.6);c.restore();
 }
 function drawPlant(cv,{stage,grow,time,accent}){
- const c=cv.getContext('2d'),s=cv.width/100;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,0,0);
+ const c=cv.getContext('2d',{willReadFrequently:true}),s=cv.width/100;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,0,0);
  const L='#5CB85C',LD='#338542',TR='#785438',bx=50,by=72;const el=(x,y,w,h,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,7);c.fill()};
  el(30,94,40,4,'rgba(0,0,0,.1)');
  c.beginPath();c.moveTo(31,76);c.lineTo(69,76);c.lineTo(64,95);c.quadraticCurveTo(50,97,36,95);c.closePath();c.fillStyle=accent;c.fill();const g=c.createLinearGradient(31,76,69,96);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=g;c.fill();
